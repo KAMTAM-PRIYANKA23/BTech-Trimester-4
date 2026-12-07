@@ -1,11 +1,19 @@
-# Academic Project Documentation
+# 📑 Plagiarism Checker — Project Documentation
 
-[Portfolio Home](../../../../README.md) / [Subject](../../../README.md) / [Projects](../../README.md) / [Project](../README.md)
+[Portfolio](../../../../README.md) / [DSA3](../../../README.md) / [Project](../README.md)
 
-## Available Documents
+---
 
-- [Project Abstract.pdf](./Project%20Abstract.pdf)
-- [Project_Report.pdf](./Project_Report.pdf)
-- [Word-Level_Plagiarism_Checker.pptx.pdf](./Word-Level_Plagiarism_Checker.pptx.pdf)
+Supporting academic documents for the Word-Level Plagiarism Checker.
 
-Original academic documents are preserved for reference.
+| Document | Purpose |
+|---|---|
+| [Project Abstract](./Project%20Abstract.pdf) | Project objectives and proposed solution |
+| [Project Report](./Project_Report.pdf) | Technical project reference |
+| [Presentation](./Word-Level_Plagiarism_Checker.pptx.pdf) | Academic project presentation |
+
+The original academic documents are preserved alongside the implementation.
+
+---
+
+[← Project Architecture and Source Code](../README.md)
