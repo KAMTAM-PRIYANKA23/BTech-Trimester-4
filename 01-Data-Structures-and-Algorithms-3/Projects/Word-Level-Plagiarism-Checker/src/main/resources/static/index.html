@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World-Level Plagiarism Checker</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --info: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    header p {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, background-color 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--primary);
+      background-color: #eff6ff;
+    }
+
+    .upload-box label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+    .upload-box .hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-pill-list {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .file-pill {
+      font-size: 0.8rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #ffffff;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .alert {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+
+    .alert-danger {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    .results-section {
+      display: none;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .result-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: #fafafa;
+    }
+
+    .result-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .result-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .result-title-bar h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-exact { background: #fee2e2; color: #991b1b; }
+    .badge-paraphrase { background: #fef3c7; color: #92400e; }
+    .badge-reordered { background: #e0e7ff; color: #3730a3; }
+    .badge-partial { background: #e0f2fe; color: #075985; }
+    .badge-low { background: #dcfce7; color: #166534; }
+
+    .progress-bar-container {
+      background: #e2e8f0;
+      border-radius: 9999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.4s ease;
+    }
+
+    .fill-high { background-color: var(--danger); }
+    .fill-med { background-color: var(--warning); }
+    .fill-low { background-color: var(--success); }
+
+    .evidence-box {
+      margin-top: 0.75rem;
+      background: #ffffff;
+      border-left: 3px solid #cbd5e1;
+      padding: 0.6rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #334155;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>World-Level Plagiarism Checker</h1>
+    <p>Compare student submissions against reference documents (TXT, PDF, DOCX)</p>
+  </header>
+
+  <div id="errorAlert" class="alert alert-danger"></div>
+
+  <div class="card">
+    <form id="compareForm">
+      <div class="form-grid">
+        <div class="upload-box" id="studentBox">
+          <label for="studentInput">Student Submission</label>
+          <div class="hint">Upload single TXT, PDF, or DOCX</div>
+          <input type="file" id="studentInput" name="student" accept=".txt,.pdf,.docx" required>
+          <div class="file-pill-list" id="studentFileList"></div>
+        </div>
+
+        <div class="upload-box" id="referencesBox">
+          <label for="referencesInput">Reference Document(s)</label>
+          <div class="hint">Upload one or multiple reference files</div>
+          <input type="file" id="referencesInput" name="references" accept=".txt,.pdf,.docx" multiple required>
+          <div class="file-pill-list" id="referencesFileList"></div>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">
+        <span class="spinner" id="btnSpinner"></span>
+        <span id="btnText">Analyze Plagiarism</span>
+      </button>
+    </form>
+  </div>
+
+  <div id="resultsCard" class="card results-section">
+    <div class="results-header">
+      <h2>Comparison Results</h2>
+      <span id="matchSummary" style="font-size: 0.9rem; color: var(--text-muted);"></span>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+</div>
+
+<script>
+  const studentInput = document.getElementById('studentInput');
+  const referencesInput = document.getElementById('referencesInput');
+  const studentFileList = document.getElementById('studentFileList');
+  const referencesFileList = document.getElementById('referencesFileList');
+  const compareForm = document.getElementById('compareForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const btnSpinner = document.getElementById('btnSpinner');
+  const btnText = document.getElementById('btnText');
+  const errorAlert = document.getElementById('errorAlert');
+  const resultsCard = document.getElementById('resultsCard');
+  const resultsList = document.getElementById('resultsList');
+  const matchSummary = document.getElementById('matchSummary');
+
+  function renderFileList(input, container) {
+    container.innerHTML = '';
+    Array.from(input.files).forEach(file => {
+      const pill = document.createElement('span');
+      pill.className = 'file-pill';
+      pill.textContent = file.name;
+      pill.title = file.name;
+      container.appendChild(pill);
+    });
+  }
+
+  studentInput.addEventListener('change', () => renderFileList(studentInput, studentFileList));
+  referencesInput.addEventListener('change', () => renderFileList(referencesInput, referencesFileList));
+
+  function getBadgeClass(matchType) {
+    if (matchType.includes('Exact')) return 'badge-exact';
+    if (matchType.includes('Paraphrase')) return 'badge-paraphrase';
+    if (matchType.includes('Reordered')) return 'badge-reordered';
+    if (matchType.includes('Partial')) return 'badge-partial';
+    return 'badge-low';
+  }
+
+  function getFillClass(percentage) {
+    if (percentage >= 60) return 'fill-high';
+    if (percentage >= 25) return 'fill-med';
+    return 'fill-low';
+  }
+
+  compareForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorAlert.style.display = 'none';
+    errorAlert.textContent = '';
+    resultsCard.style.display = 'none';
+    resultsList.innerHTML = '';
+
+    if (!studentInput.files || studentInput.files.length === 0) {
+      errorAlert.textContent = 'Please select a student submission file.';
+      errorAlert.style.display = 'block';
+      return;
+    }
+
+    if (!referencesInput.files || referencesInput.files.length === 0) {
+      errorAlert.textContent = 'Please select at least one reference document.';
+      errorAlert.style.display = 'block';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('student', studentInput.files[0]);
+    Array.from(referencesInput.files).forEach(file => {
+      formData.append('references', file);
+    });
+
+    submitBtn.disabled = true;
+    btnSpinner.style.display = 'inline-block';
+    btnText.textContent = 'Analyzing...';
+
+    try {
+      const response = await fetch('/api/compare', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        let errMessage = 'Comparison failed.';
+        try {
+          const errData = await response.json();
+          if (errData && errData.message) {
+            errMessage = errData.message;
+          }
+        } catch (_) {
+          errMessage = `Server error (HTTP ${response.status}): ${response.statusText}`;
+        }
+        throw new Error(errMessage);
+      }
+
+      const results = await response.json();
+      if (!Array.isArray(results) || results.length === 0) {
+        resultsList.innerHTML = '<p style="color: var(--text-muted); text-align: center;">No reference documents compared.</p>';
+      } else {
+        matchSummary.textContent = `${results.length} source(s) analyzed`;
+        results.forEach((item, index) => {
+          const pct = item.similarityPercentage != null ? Math.round(item.similarityPercentage * 10) / 10 : 0;
+          const badgeClass = getBadgeClass(item.matchType || '');
+          const fillClass = getFillClass(pct);
+
+          const div = document.createElement('div');
+          div.className = 'result-item';
+          div.innerHTML = `
+            <div class="result-title-bar">
+              <h3>#${index + 1} ${escapeHtml(item.sourceFileName || 'Unknown')}</h3>
+              <div>
+                <span class="badge ${badgeClass}">${escapeHtml(item.matchType || 'Analyzed')}</span>
+                <span style="font-weight: 700; margin-left: 0.5rem;">${pct}%</span>
+              </div>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill ${fillClass}" style="width: ${Math.min(pct, 100)}%;"></div>
+            </div>
+            <div class="evidence-box">
+              <strong>Evidence:</strong> ${escapeHtml(item.matchedSnippet || 'None')}
+            </div>
+          `;
+          resultsList.appendChild(div);
+        });
+      }
+
+      resultsCard.style.display = 'block';
+    } catch (err) {
+      errorAlert.textContent = err.message || 'An error occurred while communicating with the server.';
+      errorAlert.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      btnSpinner.style.display = 'none';
+      btnText.textContent = 'Analyze Plagiarism';
+    }
+  });
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+</script>
+
+</body>
+</html>

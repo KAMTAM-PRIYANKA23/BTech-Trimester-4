@@ -1,0 +1,4 @@
+The cat sits on the mat.
+The dog runs in the park.
+The bird flies in the sky.
+The fish swims in the river.

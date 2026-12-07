@@ -1,0 +1,4 @@
+quick:fast,rapid,swift
+large:big,huge,massive
+intelligent:smart,clever,sharp
+important:significant,essential,crucial
