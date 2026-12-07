@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Event & Room Occupancy Management System",
+    "description": "Full API collection for the Event and Room Occupancy Management System backend. Import this file into Postman, then run requests top to bottom within each folder — Login requests automatically save their token into the {{adminToken}} / {{studentToken}} collection variables used by every protected request below.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "adminToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "roomId", "value": "1" },
+    { "key": "eventId", "value": "1" },
+    { "key": "bookingId", "value": "1" },
+    { "key": "occupancyId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (new student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Student\",\n  \"email\": \"newstudent@college.edu\",\n  \"password\": \"password123\",\n  \"department\": \"Computer Science\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] },
+            "description": "Creates a new STUDENT account (public registration can never create an admin). Expected: 201, success:true, a user object and a token."
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.success) { pm.collectionVariables.set('adminToken', data.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@college.edu\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "description": "Logs in as the seeded admin and saves the token into {{adminToken}} automatically. Run this before any 'admin only' request below."
+          }
+        },
+        {
+          "name": "Login (Student)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.success) { pm.collectionVariables.set('studentToken', data.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"geya.reddy@college.edu\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "description": "Logs in as a seeded student and saves the token into {{studentToken}} automatically."
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "Get All Rooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/rooms", "host": ["{{baseUrl}}"], "path": ["rooms"] }
+          }
+        },
+        {
+          "name": "Get Rooms (search + filter)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/rooms?search=BH&status=Available&minCapacity=50",
+              "host": ["{{baseUrl}}"], "path": ["rooms"],
+              "query": [
+                { "key": "search", "value": "BH" },
+                { "key": "status", "value": "Available" },
+                { "key": "minCapacity", "value": "50" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Check Room Availability",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/rooms/available?date=2026-09-25&startTime=10:00&endTime=12:00",
+              "host": ["{{baseUrl}}"], "path": ["rooms", "available"],
+              "query": [
+                { "key": "date", "value": "2026-09-25" },
+                { "key": "startTime", "value": "10:00" },
+                { "key": "endTime", "value": "12:00" }
+              ]
+            },
+            "description": "On the seed data, BH-204 should appear in 'unavailable' (booked for the AI Workshop) and everything else Available should appear in 'available'."
+          }
+        },
+        {
+          "name": "Get Room by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/rooms/{{roomId}}", "host": ["{{baseUrl}}"], "path": ["rooms", "{{roomId}}"] }
+          }
+        },
+        {
+          "name": "Create Room (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomName\": \"Seminar Hall 2\",\n  \"roomNumber\": \"BH-205\",\n  \"building\": \"Block B\",\n  \"capacity\": 100,\n  \"roomType\": \"Seminar Hall\",\n  \"equipment\": \"Projector, AC, WiFi\",\n  \"status\": \"Available\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rooms", "host": ["{{baseUrl}}"], "path": ["rooms"] },
+            "description": "Requires admin token. Expected: 201 with the created room, including its new room_id."
+          }
+        },
+        {
+          "name": "Update Room (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomName\": \"Seminar Hall\",\n  \"roomNumber\": \"BH-204\",\n  \"building\": \"Block B\",\n  \"capacity\": 60,\n  \"roomType\": \"Seminar Hall\",\n  \"equipment\": \"Projector, AC, WiFi, Mic\",\n  \"status\": \"Available\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rooms/5", "host": ["{{baseUrl}}"], "path": ["rooms", "5"] },
+            "description": "Reduces BH-204's capacity below what the seeded AI Workshop needs (100). Expected: 409 with a list of affectedEvents and requiresConfirmation:true. Add \"confirmCapacityChange\": true to the body to push it through anyway."
+          }
+        },
+        {
+          "name": "Delete Room (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/rooms/{{roomId}}", "host": ["{{baseUrl}}"], "path": ["rooms", "{{roomId}}"] },
+            "description": "If the room has booking history, it is marked Inactive instead of being deleted."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/events", "host": ["{{baseUrl}}"], "path": ["events"] }
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/events/{{eventId}}", "host": ["{{baseUrl}}"], "path": ["events", "{{eventId}}"] }
+          }
+        },
+        {
+          "name": "Create Event (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.success) { pm.collectionVariables.set('eventId', data.data.event_id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventName\": \"Postman Test Event\",\n  \"description\": \"Created from Postman\",\n  \"organizer\": \"QA\",\n  \"eventType\": \"Meeting\",\n  \"startDate\": \"2026-12-10 10:00:00\",\n  \"endDate\": \"2026-12-10 11:00:00\",\n  \"expectedParticipants\": 20\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/events", "host": ["{{baseUrl}}"], "path": ["events"] },
+            "description": "Saves the new event's ID into {{eventId}} for the requests below."
+          }
+        },
+        {
+          "name": "Update Event (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventName\": \"Postman Test Event (Updated)\",\n  \"organizer\": \"QA\",\n  \"eventType\": \"Meeting\",\n  \"startDate\": \"2026-12-10 10:00:00\",\n  \"endDate\": \"2026-12-10 11:00:00\",\n  \"expectedParticipants\": 25\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/events/{{eventId}}", "host": ["{{baseUrl}}"], "path": ["events", "{{eventId}}"] }
+          }
+        },
+        {
+          "name": "Assign Room to Event (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"roomId\": {{roomId}}\n}" },
+            "url": { "raw": "{{baseUrl}}/events/{{eventId}}/assign-room", "host": ["{{baseUrl}}"], "path": ["events", "{{eventId}}", "assign-room"] },
+            "description": "Checks room status, capacity, and schedule conflicts before assigning. Send \"roomId\": null to unassign instead."
+          }
+        },
+        {
+          "name": "Delete Event (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/events/{{eventId}}", "host": ["{{baseUrl}}"], "path": ["events", "{{eventId}}"] },
+            "description": "Cascades: also deletes this event's registrations, room_schedules, bookings, and occupancy_records."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrations",
+      "item": [
+        {
+          "name": "Register for Event (student)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": {{eventId}}\n}" },
+            "url": { "raw": "{{baseUrl}}/registrations", "host": ["{{baseUrl}}"], "path": ["registrations"] },
+            "description": "Run this TWICE in a row to see the duplicate-registration rejection (409)."
+          }
+        },
+        {
+          "name": "Get My Registrations (student)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": { "raw": "{{baseUrl}}/registrations/my", "host": ["{{baseUrl}}"], "path": ["registrations", "my"] }
+          }
+        },
+        {
+          "name": "Get Registrations for an Event (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/registrations/event/{{eventId}}", "host": ["{{baseUrl}}"], "path": ["registrations", "event", "{{eventId}}"] }
+          }
+        },
+        {
+          "name": "Get All Registrations (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/registrations?status=Registered",
+              "host": ["{{baseUrl}}"], "path": ["registrations"],
+              "query": [{ "key": "status", "value": "Registered" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Get All Bookings (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+          }
+        },
+        {
+          "name": "Create Booking (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.success) { pm.collectionVariables.set('bookingId', data.data.booking_id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": {{eventId}},\n  \"roomId\": {{roomId}}\n}" },
+            "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] },
+            "description": "Equivalent to assigning a room to an event — runs the same status/capacity/conflict checks."
+          }
+        },
+        {
+          "name": "Cancel Booking (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Cancelled\"\n}" },
+            "url": { "raw": "{{baseUrl}}/bookings/{{bookingId}}", "host": ["{{baseUrl}}"], "path": ["bookings", "{{bookingId}}"] }
+          }
+        },
+        {
+          "name": "Delete Booking (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/bookings/{{bookingId}}", "host": ["{{baseUrl}}"], "path": ["bookings", "{{bookingId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Occupancy",
+      "item": [
+        {
+          "name": "Get Occupancy Records (admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/occupancy", "host": ["{{baseUrl}}"], "path": ["occupancy"] }
+          }
+        },
+        {
+          "name": "Create Occupancy Record (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.success) { pm.collectionVariables.set('occupancyId', data.data.occupancy_id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": {{eventId}},\n  \"roomId\": {{roomId}},\n  \"date\": \"2026-12-10\",\n  \"actualOccupancy\": 18\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/occupancy", "host": ["{{baseUrl}}"], "path": ["occupancy"] },
+            "description": "Uses the {{eventId}}/{{roomId}} from the 'Create Event' + 'Assign Room' requests above, so this succeeds on a fresh run. (If you instead point this at an event/room/date already in occupancy_records — e.g. eventId 1, roomId 5, date 2026-09-25 from the seed data — you'll correctly get a 409 duplicate, which is worth trying once too.) expectedParticipants/registeredParticipants are auto-filled from the event if omitted. Response includes occupancyPercentage and occupancyLabel (Normal/High/Near Capacity/Over Capacity)."
+          }
+        },
+        {
+          "name": "Update Occupancy Record (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"actualOccupancy\": 65\n}" },
+            "url": { "raw": "{{baseUrl}}/occupancy/{{occupancyId}}", "host": ["{{baseUrl}}"], "path": ["occupancy", "{{occupancyId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] },
+            "description": "No auth needed. Confirms the server is running AND can reach MySQL."
+          }
+        }
+      ]
+    }
+  ]
+}
