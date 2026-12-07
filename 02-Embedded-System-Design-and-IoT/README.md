@@ -1,9 +1,11 @@
-﻿<div align="center">
+<div align="center">
 
 # Embedded System Design and IoT
 
-![Subject](https://img.shields.io/badge/Subject-EBSD-00979D?style=for-the-badge)
-![Trimester](https://img.shields.io/badge/Trimester-04-7C3AED?style=for-the-badge)
+**Embedded Computing · Hardware-Software Integration · Connected Systems**
+
+![Embedded Systems](https://img.shields.io/badge/Embedded-Systems-00979D?style=for-the-badge)
+![IoT](https://img.shields.io/badge/Internet_of_Things-2563EB?style=for-the-badge)
 
 [Portfolio Home](../README.md)
 
@@ -11,32 +13,54 @@
 
 ---
 
-## 📖 About This Subject
+## 📖 Subject Overview
 
-Study of embedded computing systems and Internet of Things fundamentals, connecting hardware, software and communication technologies.
+Embedded systems combine dedicated hardware and software to perform specific tasks. IoT extends these systems through network connectivity, enabling remote monitoring, data exchange and device control.
 
-## 📚 Key Topics
+## 🧠 Core Technical Concepts
 
-- Embedded system fundamentals
-- Microcontrollers and peripherals
-- Sensors and actuators
-- Hardware-software interaction
-- IoT architecture and communication
+| Concept | Technical Significance |
+|---|---|
+| Microcontrollers | Execute dedicated control logic |
+| Sensors | Convert physical conditions into measurable signals |
+| Actuators | Translate control commands into physical actions |
+| Embedded Software | Processes inputs and controls hardware behavior |
+| Communication | Enables data exchange between connected devices |
+| IoT Architecture | Integrates devices, networks and applications |
+| Real-Time Systems | Execute operations within timing constraints |
+| Power Management | Supports energy-efficient device operation |
 
-## 📂 Coursework and Projects
+## 🏗️ Conceptual IoT Architecture
 
-Supporting academic materials are pending verification.
+```mermaid
+flowchart LR
+    A["Sensors"] --> B["Microcontroller"]
+    B --> C["Communication Network"]
+    C --> D["Application / Cloud"]
+    D --> E["Monitoring & Control"]
+    E --> B
+    B --> F["Actuators"]
+```
 
-## 📘 Learning Resources
+Sensors collect environmental data, embedded software processes it, and communication networks connect the device to monitoring or control applications.
 
-- [Arduino Documentation](https://docs.arduino.cc/)
-- [FreeRTOS Documentation](https://www.freertos.org/)
-- [MQTT](https://mqtt.org/)
+This diagram represents a general IoT architecture, not a verified project implementation.
 
-## 📌 Documentation Status
+## 🎯 Engineering Focus
 
-Project completion reported; source code, hardware details and supporting evidence pending verification.
+- Hardware-software interaction and peripheral control.
+- Sensor data acquisition and processing.
+- Connected device communication.
+- Timing, reliability and resource constraints.
+
+## 📚 Technical References
+
+[Arduino](https://docs.arduino.cc/) · [FreeRTOS](https://www.freertos.org/) · [MQTT](https://mqtt.org/)
+
+## 📌 Coursework Status
+
+An academic project was completed; its source code, hardware configuration and supporting documentation are not currently included in this repository.
 
 ---
 
-[Back to Trimester 4 Portfolio](../README.md)
+[← Trimester 4 Portfolio](../README.md)
