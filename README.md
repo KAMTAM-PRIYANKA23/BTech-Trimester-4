@@ -1,194 +1,140 @@
 <div align="center">
 
-# B.Tech | Trimester 4 — Academic Portfolio
+# 🎓 B.Tech | Trimester 4 — Academic Portfolio
 
 ### Computer Science and Information Technology
 
-![B.Tech](https://img.shields.io/badge/B.Tech-CSIT-2563EB?style=for-the-badge)
+**Algorithms · Intelligent Systems · Linux · Database Engineering · Full-Stack Development**
+
 ![Trimester](https://img.shields.io/badge/Trimester-04-7C3AED?style=for-the-badge)
-![Subjects](https://img.shields.io/badge/Subjects-05-059669?style=for-the-badge)
+![Subjects](https://img.shields.io/badge/Subjects-05-2563EB?style=for-the-badge)
+![Domain](https://img.shields.io/badge/Domain-CSIT-0891B2?style=for-the-badge)
+![Portfolio](https://img.shields.io/badge/Academic-Portfolio-16A34A?style=for-the-badge)
 
-**Algorithms · Embedded Systems · Machine Learning · Operating Systems · Backend Engineering**
+<img src="https://skillicons.dev/icons?i=java,python,c,js,linux,mysql,react,spring&perline=8" alt="Core Technologies" />
 
-[Coursework](#-coursework) •
-[Featured Projects](#-featured-projects) •
-[Technology Stack](#-technology-stack) •
-[Learning Outcomes](#-learning-outcomes)
+[Coursework](#-coursework) • [Featured Projects](#-featured-projects) • [Technology Stack](#-technology-stack) • [Repository Guide](./docs/)
 
 </div>
 
 ---
 
-## 📖 About This Repository
+## 📖 About
 
-A collection of academic coursework, laboratory exercises, technical documentation and projects from the fourth trimester of my B.Tech in Computer Science and Information Technology.
+This repository brings together my Trimester 4 coursework, programming exercises and academic projects as a B.Tech CSIT student.
 
-This trimester focuses on algorithm design, embedded systems, machine learning, systems programming and database-driven application development.
+The focus of this trimester is connecting foundational computer science concepts with practical software development — from implementing algorithms and training machine learning models to working with Linux processes, relational databases and distributed backend services.
 
 ## 📚 Coursework
 
-| No. | Subject | Explore |
-|:---:|---|:---:|
-| 01 | Data Structures and Algorithms - 3 | [DSA3](./01-Data-Structures-and-Algorithms-3/) |
-| 02 | Embedded System Design and IoT | [EBSD](./02-Embedded-System-Design-and-IoT/) |
-| 03 | Machine Learning | [MLNG](./03-Machine-Learning/) |
-| 04 | Operating Systems and Systems Programming | [OSSP](./04-Operating-Systems-and-Systems-Programming/) |
-| 05 | Database Systems Engineering and Distributed Backend Development | [DBSE-DBD](./05-Database-Systems-Engineering-and-Distributed-Backend-Development/) |
-
+| Subject | Technical Focus | Explore |
+|---|---|---|
+| **DSA3** — Data Structures and Algorithms | Searching, sorting, string algorithms and custom data structures | [Coursework](./01-Data-Structures-and-Algorithms-3/) |
+| **EBSD** — Embedded System Design and IoT | Microcontrollers, sensors and connected systems | [Coursework](./02-Embedded-System-Design-and-IoT/) |
+| **MLNG** — Machine Learning | EDA, regression, classification, regularization and ensemble models | [Coursework](./03-Machine-Learning/) |
+| **OSSP** — Operating Systems and Systems Programming | Linux system calls, concurrent processes and C programming | [Coursework](./04-Operating-Systems-and-Systems-Programming/) |
+| **DBSE-DBD** — Database Systems Engineering and Distributed Backend Development | SQL, MongoDB, REST APIs and distributed services | [Coursework](./05-Database-Systems-Engineering-and-Distributed-Backend-Development/) |
 
 ## 🚀 Featured Projects
 
-### 01. Word-Level Plagiarism Checker
+### 01 · Word-Level Plagiarism Checker
 
-A Java-based document comparison system that applies string-matching algorithms and custom data structures to identify potential textual overlap.
+A document comparison application combining string-matching algorithms, custom data structures and similarity scoring through a Spring Boot web interface.
 
-- Rabin-Karp, Longest Common Subsequence and Edit Distance
-- Custom hash tables, linked lists, hash sets and heaps
-- Synonym-aware similarity scoring
-- Spring Boot REST API and browser-based interface
-- TXT, PDF and DOCX document processing
-
-![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven)
+![Algorithms](https://img.shields.io/badge/String_Algorithms-6366F1?style=flat-square)
 
-[Explore Project](./01-Data-Structures-and-Algorithms-3/Projects/Word-Level-Plagiarism-Checker/)
+- Rabin-Karp, Longest Common Subsequence and Edit Distance.
+- Jaccard similarity and synonym-aware document comparison.
+- Custom hash tables, linked lists and heap-based ranking.
+- Document extraction using Apache Tika.
 
----
+[Explore Project →](./01-Data-Structures-and-Algorithms-3/Projects/Word-Level-Plagiarism-Checker/)
 
-### 02. Breast Cancer Classification
+### 02 · Breast Cancer Classification
 
-A supervised machine learning project exploring the classification of benign and malignant breast tumors using diagnostic features.
-
-- Exploratory data analysis and feature visualization
-- Decision Tree and Random Forest classifiers
-- Hyperparameter tuning and cross-validation
-- Classification metrics and feature importance analysis
+A supervised machine learning project comparing Decision Tree and Random Forest classifiers using exploratory analysis, model evaluation and hyperparameter tuning.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-Academic experiment, not a clinically validated diagnostic tool.
+- Exploratory analysis of 569 samples and 30 predictive features.
+- Stratified training and testing with GridSearchCV.
+- Tuned Random Forest recorded 97.37% test accuracy in the saved notebook.
+- Academic classification experiment, not a clinically validated system.
 
-[Explore Project](./03-Machine-Learning/Projects/Breast-Cancer/)
+[Explore Project →](./03-Machine-Learning/Projects/Breast-Cancer/)
 
----
+### 03 · Linux Process Management
 
-### 03. Linux Process Management
+Systems programming coursework exploring process creation, execution, synchronization and termination.
 
-Academic work focused on Linux process creation, execution, termination and parent-child process relationships.
-
-The coursework also includes a separate C-based demonstration of process creation and synchronization using fork and waitpid.
-
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
 
-Project documentation is available; standalone implementation is pending verification.
+- Four concurrent child processes in the Week 12 implementation.
+- Process synchronization using fork() and waitpid().
+- Exit-status inspection and execution timing.
+- GCC compilation and Make-based build automation.
 
-[Explore Project](./04-Operating-Systems-and-Systems-Programming/Projects/Linux-Process-Management/PROJECT-OVERVIEW.md)
+[Project Documentation →](./04-Operating-Systems-and-Systems-Programming/Projects/Linux-Process-Management/PROJECT-OVERVIEW.md) · [C Implementation →](./04-Operating-Systems-and-Systems-Programming/Skill-Exercises/Skill-Week-12/)
 
----
+### 04 · Event and Room Occupancy Management System
 
-### 04. Event and Room Occupancy Management System
-
-A full-stack academic application designed to manage events, room availability, bookings, student registrations and occupancy records.
-
-- React-based student and administrator interfaces
-- RESTful backend services
-- MySQL database integration
-- Authentication and role-based access
-- Conventional backend and distributed service implementations
+A full-stack campus management application designed to coordinate events, room allocation, student registrations and occupancy tracking.
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Microservices](https://img.shields.io/badge/Microservices-7C3AED?style=flat-square)
 
-[Explore Project](./05-Database-Systems-Engineering-and-Distributed-Backend-Development/Projects/Event-Room-Management/PROJECT-OVERVIEW.md)
+- Student and administrator interfaces.
+- Seven-table relational database design.
+- Room scheduling, booking validation and JWT authentication.
+- Conventional Express backend and distributed service components.
 
-## 🛠 Technology Stack
+[Explore Project →](./05-Database-Systems-Engineering-and-Distributed-Backend-Development/Projects/Event-Room-Management/PROJECT-OVERVIEW.md)
+
+---
+
+## 🛠️ Technology Stack
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=java,python,c,js,html,css&perline=6" alt="Programming Languages" />
-
-<img src="https://skillicons.dev/icons?i=spring,maven,react,nodejs,express,vite&perline=6" alt="Frameworks and Tools" />
-
-<img src="https://skillicons.dev/icons?i=mysql,mongodb,sklearn,linux,git,github&perline=6" alt="Databases and Platforms" />
+| Domain | Technologies |
+|---|---|
+| Programming | <img src="https://skillicons.dev/icons?i=java,python,c,js" alt="Languages" /> |
+| Frontend | <img src="https://skillicons.dev/icons?i=html,css,react,vite" alt="Frontend" /> |
+| Backend | <img src="https://skillicons.dev/icons?i=spring,nodejs,express" alt="Backend" /> |
+| Databases | <img src="https://skillicons.dev/icons?i=mysql,mongodb" alt="Databases" /> |
+| Systems and Tools | <img src="https://skillicons.dev/icons?i=linux,ubuntu,bash,git,github,postman" alt="Tools" /> |
 
 </div>
 
-| Domain | Technologies |
-|---|---|
-| Programming | Java, Python, C, JavaScript |
-| Frontend Development | HTML, CSS, React, Vite |
-| Backend Engineering | Spring Boot, Node.js, Express.js |
-| Database Systems | MySQL, SQL, MongoDB |
-| Machine Learning | NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn |
-| Systems Programming | Linux, GCC, Make |
-| Development Tools | Git, GitHub, Maven, Jupyter, Postman |
-
-
 ## 📂 Repository Structure
 
-    BTech-Trimester-4/
-    │
-    ├── 01-Data-Structures-and-Algorithms-3/
-    ├── 02-Embedded-System-Design-and-IoT/
-    ├── 03-Machine-Learning/
-    ├── 04-Operating-Systems-and-Systems-Programming/
-    ├── 05-Database-Systems-Engineering-and-Distributed-Backend-Development/
-    │
-    ├── docs/
-    ├── .gitignore
-    └── README.md
+```text
+BTech-Trimester-4/
+├── 01-Data-Structures-and-Algorithms-3/
+├── 02-Embedded-System-Design-and-IoT/
+├── 03-Machine-Learning/
+├── 04-Operating-Systems-and-Systems-Programming/
+├── 05-Database-Systems-Engineering-and-Distributed-Backend-Development/
+├── docs/
+├── .gitignore
+└── README.md
+```
 
-Each subject contains practical exercises, skill exercises, projects and supporting documentation wherever available.
+Each subject contains its available practicals, skill exercises, projects and supporting documentation.
 
-[Detailed Repository Structure](./docs/repository-structure.md)
-
-## 🎯 Learning Outcomes
-
-- Implement algorithms and custom data structures in Java.
-- Apply string-matching algorithms to document comparison.
-- Perform exploratory data analysis and evaluate machine learning models.
-- Understand Linux processes and system-level programming.
-- Design relational databases and database-driven applications.
-- Develop frontend interfaces and backend REST services.
-- Understand conventional and distributed backend architectures.
-- Maintain organized technical documentation using Git and GitHub.
-
-## 📘 Learning Resources
-
-| Subject | Reference |
-|---|---|
-| Data Structures and Algorithms | [VisuAlgo](https://visualgo.net/en) |
-| Embedded Systems and IoT | [Arduino Documentation](https://docs.arduino.cc/) |
-| Machine Learning | [Scikit-learn](https://scikit-learn.org/stable/) |
-| Operating Systems | [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) |
-| Database Systems | [MySQL Documentation](https://dev.mysql.com/doc/) |
-| Backend Development | [Spring Guides](https://spring.io/guides) |
-| Distributed Backend Development | [Express.js](https://expressjs.com/) |
+[Detailed Repository Guide](./docs/repository-structure.md)
 
 ## 📌 Portfolio Status
 
-| Subject | Documentation Status |
-|---|---|
-| DSA3 | Coursework and project source available |
-| EBSD | Supporting materials pending |
-| MLNG | Notebooks, datasets and project available |
-| OSSP | Coursework and project documentation available |
-| DBSE-DBD | Coursework and project source available |
-
-Experimental results are preserved as academic records. Project execution and reproducibility have not been independently verified.
-
-## 💡 Purpose
-
-This repository serves as a structured record of my academic journey, practical implementations and technical development throughout Trimester 4.
-
-It connects classroom concepts with hands-on problem-solving across algorithms, machine learning, operating systems and software engineering.
+Source code, notebooks and available academic records are preserved. Embedded systems project evidence, standalone OSSP project source and independent runtime verification remain pending.
 
 ---
 
@@ -196,10 +142,10 @@ It connects classroom concepts with hands-on problem-solving across algorithms, 
 
 ### Kamtam Priyanka
 
-**B.Tech | Computer Science and Information Technology**
+**B.Tech — Computer Science and Information Technology**
 
 [![GitHub](https://img.shields.io/badge/GitHub-KAMTAM--PRIYANKA23-181717?style=for-the-badge&logo=github)](https://github.com/KAMTAM-PRIYANKA23)
 
-*Learning through implementation, experimentation and continuous improvement.*
+*Building stronger computer science foundations through practical engineering.*
 
 </div>
