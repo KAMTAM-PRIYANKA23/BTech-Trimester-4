@@ -1,210 +1,128 @@
-﻿<div align="center">
+<div align="center">
 
 # Breast Cancer Classification
 
-**Supervised Machine Learning | Binary Classification**
+**Supervised Learning · Ensemble Classification · Hyperparameter Optimization**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
-[Portfolio Home](../../../README.md) •
-[Machine Learning](../../README.md) •
-[Projects](../README.md)
+[Portfolio](../../../README.md) • [Machine Learning](../../README.md) • [Projects](../README.md)
 
 </div>
 
 ---
 
-## Overview
+## 📖 Overview
 
-A supervised machine learning project exploring the classification
-of breast tumors as benign or malignant using diagnostic features.
+A supervised machine learning project that distinguishes benign and malignant tumor observations using numerical diagnostic features. It compares individual decision trees with ensemble classifiers and evaluates the effect of hyperparameter tuning.
 
-The project combines exploratory data analysis, classification,
-hyperparameter tuning and model evaluation to study the predictive
-performance of Decision Tree and Random Forest classifiers.
+## 📊 Dataset Profile
 
-## Problem Statement
-
-Given numerical features describing breast cell nuclei, develop
-and evaluate machine learning models that distinguish between
-benign and malignant observations.
-
-## Dataset Overview
-
-| Attribute | Description |
-|---|---|
-| Observations | 569 |
+| Attribute | Value |
+|---|---:|
+| Total observations | 569 |
 | Diagnostic features | 30 |
 | Benign observations | 357 |
 | Malignant observations | 212 |
-| Classification type | Binary |
 | Training samples | 455 |
 | Testing samples | 114 |
-| Train-test split | 80:20 |
+| Stratified train-test split | 80:20 |
 | Random state | 42 |
 
-The diagnostic features include radius, texture, perimeter, area,
-smoothness, compactness, concavity and related measurements.
+Features include radius, texture, perimeter, area, smoothness, compactness and concavity.
 
-The original diagnostic CSV is not included in the repository.
-Its exact source remains unverified.
+## 🏗️ Model Development Pipeline
 
-## Machine Learning Workflow
+```mermaid
+flowchart TD
+    A[Diagnostic Dataset] --> B[Cleaning and EDA]
+    B --> C[Stratified Train-Test Split]
+    C --> D[Decision Tree]
+    C --> E[Random Forest]
+    D --> F[GridSearchCV - 5 Folds]
+    E --> F
+    F --> G[Held-Out Test Evaluation]
+    G --> H[Feature Importance]
+```
 
-    Diagnostic Dataset
-           |
-           v
-    Data Cleaning and Exploration
-           |
-           v
-    Feature Analysis and Visualization
-           |
-           v
-    Stratified Train-Test Split
-           |
-           +-----------------------+
-           |                       |
-           v                       v
-    Decision Tree            Random Forest
-           |                       |
-           +-----------+-----------+
-                       |
-                       v
-            Hyperparameter Tuning
-            GridSearchCV - 5 Folds
-                       |
-                       v
-               Model Evaluation
-                       |
-                       v
-          Feature Importance Analysis
-
-## Exploratory Data Analysis
-
-- Dataset structure and descriptive statistics
-- Missing-value and duplicate inspection
-- Target class distribution
-- Feature distributions and boxplots
-- Correlation heatmaps
-- Relationships between diagnostic features and target classes
-
-## Models Implemented
+## 🧠 Models and Optimization
 
 | Model | Approach |
 |---|---|
-| Decision Tree | Classification using hierarchical decision rules |
-| Random Forest | Ensemble classification using multiple decision trees |
-| Tuned Decision Tree | Hyperparameter optimization using GridSearchCV |
+| Decision Tree | Hierarchical feature-based decision rules |
+| Random Forest | Ensemble of randomized decision trees |
+| Tuned Decision Tree | Cross-validated parameter selection |
 | Tuned Random Forest | Cross-validated ensemble optimization |
 
-## Experimental Results
+## 📈 Experimental Results
 
-The following values are taken from the saved notebook outputs.
+Recorded test-set metrics from the saved notebook outputs:
 
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
 | Decision Tree | 92.98% | 90.48% | 90.48% | 90.48% | 0.9246 |
 | Random Forest | 96.49% | 100% | 90.48% | 95.00% | 0.9970 |
 | Tuned Decision Tree | 96.49% | 100% | 90.48% | 95.00% | 0.9730 |
-| Tuned Random Forest | 97.37% | 100% | 92.86% | 96.30% | 0.9974 |
+| **Tuned Random Forest** | **97.37%** | **100%** | **92.86%** | **96.30%** | **0.9974** |
 
-The tuned Random Forest achieved the highest saved test accuracy.
+The tuned Random Forest recorded the highest test accuracy but missed three malignant observations. Accuracy alone does not establish clinical reliability.
 
-Its recorded recall indicates that three malignant observations
-were incorrectly classified as benign.
-
-These results represent a single academic experiment and have
-not been independently reproduced.
-
-## Hyperparameter Tuning
-
-GridSearchCV with five-fold cross-validation was used to explore
-model configurations using the training data.
-
-### Selected Random Forest Configuration
+## ⚙️ Selected Random Forest Configuration
 
 | Parameter | Value |
 |---|---|
-| Number of estimators | 200 |
-| Maximum depth | 5 |
-| Maximum features | sqrt |
-| Minimum samples per split | 2 |
-| Minimum samples per leaf | 1 |
-| Class weight | balanced |
+| n_estimators | 200 |
+| max_depth | 5 |
+| max_features | sqrt |
+| min_samples_split | 2 |
+| min_samples_leaf | 1 |
+| class_weight | balanced |
 
-## Feature Importance
+Hyperparameters were selected using five-fold GridSearchCV on training data.
 
-Among the most influential features in the tuned Random Forest:
+## 🔍 Feature Importance
 
-| Feature | Importance |
+| Feature | Model Importance |
 |---|---:|
 | perimeter_worst | 0.1544 |
 | area_worst | 0.1400 |
 | concave points_worst | 0.1063 |
 
-Feature importance describes the model's use of these variables,
-not a causal or clinical relationship.
+These values describe model behavior, not causal or clinical significance.
 
-## Technology Stack
+## 📂 Project Files
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,sklearn" alt="Machine Learning Technologies" />
-
-</div>
-
-| Library | Purpose |
-|---|---|
-| NumPy | Numerical operations |
-| Pandas | Data manipulation |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Scikit-learn | Training, tuning and evaluation |
-| Jupyter Notebook | Interactive experimentation |
-
-## Project Files
-
-| File | Description |
+| File | Purpose |
 |---|---|
 | [BreastCancer.ipynb](./BreastCancer.ipynb) | Model training, tuning and evaluation |
 | [Breast_Cancer_EDA_Analysis.ipynb](./Breast_Cancer_EDA_Analysis.ipynb) | Exploratory data analysis |
 | [ML_Abstract.pdf](./ML_Abstract.pdf) | Academic project abstract |
 
-## Running the Notebooks
+## ▶️ Running the Project
 
-Install the required Python libraries:
+```powershell
+python -m pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+python -m notebook
+```
 
-    python -m pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+Open the EDA notebook followed by the classification notebook.
 
-Launch Jupyter Notebook:
+The original diagnostic CSV is not included, and its exact source remains unverified. Obtain the correct dataset and update the notebook paths before execution.
 
-    python -m notebook
+## 📌 Limitations
 
-Open the EDA notebook first, followed by the classification notebook.
+- Recorded results have not been independently reproduced.
+- Evaluation uses a limited dataset and one held-out test split.
+- No external clinical validation has been performed.
 
-The original diagnostic dataset must be obtained separately.
-Update the dataset path in each notebook before execution.
+**Academic research and learning only — not intended for medical diagnosis.**
 
-## Limitations
+## 📚 References
 
-- Original diagnostic CSV is not included.
-- Saved experimental results have not been independently reproduced.
-- Evaluation is based on a limited dataset and a single held-out split.
-- External clinical validation has not been performed.
-- High experimental accuracy does not establish clinical reliability.
-
-This project is intended exclusively for academic learning and
-machine learning experimentation, not medical diagnosis.
-
-## Learning Resources
-
-- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
-- [Decision Trees](https://scikit-learn.org/stable/modules/tree.html)
-- [Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html)
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
+[Decision Trees](https://scikit-learn.org/stable/modules/tree.html) · [Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html) · [Scikit-learn](https://scikit-learn.org/stable/)
 
 ---
 
-[Back to Machine Learning](../../README.md) | [Portfolio Home](../../../README.md)
+[← Projects](../README.md) • [Machine Learning](../../README.md)

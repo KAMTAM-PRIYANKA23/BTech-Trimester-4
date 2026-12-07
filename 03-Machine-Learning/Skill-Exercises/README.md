@@ -1,24 +1,41 @@
-# Skill Exercises
+# Machine Learning Skill Exercises
 
-[Portfolio Home](../../README.md) / [Machine Learning](../README.md) / [Parent Folder](../README.md)
+**Exploratory Data Analysis — Titanic Dataset**
+
+[Portfolio](../../README.md) / [Machine Learning](../README.md)
 
 ---
 
-## Overview
+## 🚢 Titanic Passenger Analysis
 
-Machine learning coursework covering data exploration, preprocessing, model implementation and evaluation.
+An exploratory analysis of passenger records to understand dataset characteristics and relationships between passenger attributes and survival.
 
-## Available Materials
-
-| Material | Type |
+| Material | Description |
 |---|---|
-| [Experiment2TitanicDataSet.ipynb](./Experiment2TitanicDataSet.ipynb) | Jupyter notebook |
-| [titanic.csv](./titanic.csv) | Dataset |
+| [Analysis Notebook](./Experiment2TitanicDataSet.ipynb) | Interactive dataset exploration |
+| [Titanic Dataset](./titanic.csv) | Passenger records used for analysis |
 
-## Study and Execution Notes
+## 🔍 Analytical Focus
 
-Review the source files and accompanying instructions before execution. Existing outputs are preserved as academic records.
+| Concept | Purpose |
+|---|---|
+| Dataset Inspection | Understand dimensions and available attributes |
+| Missing Values | Identify incomplete passenger information |
+| Feature Exploration | Examine passenger characteristics |
+| Survival Analysis | Explore patterns associated with survival |
+| Visualization | Communicate distributions and relationships |
+
+## ▶️ Execution
+
+```powershell
+python -m pip install pandas numpy matplotlib seaborn jupyter
+python -m notebook
+```
+
+Open the analysis notebook and update its CSV path if required.
+
+This exercise focuses on exploratory analysis rather than training a predictive classifier.
 
 ---
 
-[Back to Subject](../README.md) | [Portfolio Home](../../README.md)
+[← Machine Learning](../README.md) • [Practicals](../Practicals/)
