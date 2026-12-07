@@ -1,0 +1,62 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+credentials.json
+secrets.json
+
+# Java and Maven
+*.class
+target/
+*.jar
+*.war
+
+# Node.js and frontend
+node_modules/
+dist/
+build/
+.next/
+coverage/
+npm-debug.log*
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+
+# C and Linux build artifacts
+bin/
+*.o
+*.out
+*.exe
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and backups
+*.log
+*.tmp
+*.bak
+*.backup
+*.swp
+*.zip
+
+# Generated reports
+output/
