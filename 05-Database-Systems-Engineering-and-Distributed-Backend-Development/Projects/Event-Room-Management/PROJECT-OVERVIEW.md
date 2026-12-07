@@ -1,268 +1,146 @@
-﻿<div align="center">
+<div align="center">
 
 # Event and Room Occupancy Management System
 
-**Full-Stack Development | Database Engineering | Distributed Backend Services**
+**Full-Stack Development · Database Engineering · Distributed Backend Services**
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql)
 
-[Portfolio Home](../../../README.md) •
-[DBSE-DBD](../../README.md) •
-[Projects](../README.md)
+[Portfolio](../../../README.md) • [DBSE-DBD](../../README.md) • [Projects](../README.md)
 
 </div>
 
 ---
 
-## Overview
+## 📖 Overview
 
-A full-stack academic application designed to organize campus events,
-room bookings, student registrations and room occupancy records.
+A campus management application designed to prevent room scheduling conflicts and centralize event registrations, room bookings and occupancy information.
 
-The project brings together relational database engineering,
-frontend development, REST API design and distributed backend
-development within a single application.
+**Team:** J. Geya Reddy and Kamtam Priyanka.
 
-## Problem Statement
+## ✨ Application Features
 
-Managing events and shared rooms manually can lead to scheduling
-conflicts, inconsistent records and difficulties tracking availability.
-
-This project explores a centralized digital solution for managing
-these activities through student and administrator interfaces.
-
-## Application Features
-
-| Module | Purpose |
+| Student Portal | Administrator Portal |
 |---|---|
-| Authentication | User registration, login and access control |
-| Event Management | Organizing and managing campus events |
-| Room Management | Maintaining room information and availability |
-| Booking Management | Managing room booking requests |
-| Student Registration | Managing participation in events |
-| Occupancy Management | Maintaining room occupancy records |
-| Administration | Managing application records through an admin interface |
+| Browse and search events | Manage rooms and events |
+| Register for events | Assign rooms and validate schedules |
+| Check room availability | Monitor bookings and registrations |
+| View personal registrations | Track room occupancy |
+| Manage profile information | View administrative statistics |
 
-## System Architecture
-
-The repository contains two backend approaches: a conventional
-Express application and a distributed service implementation.
+## 🏗️ System Architecture
 
 ### Conventional Backend
 
-    +----------------------------------+
-    |          React Frontend          |
-    |    Student and Admin Portals     |
-    +----------------+-----------------+
-                     |
-                  REST API
-                     |
-    +----------------v-----------------+
-    |        Express.js Backend        |
-    |                                  |
-    | Authentication | Events | Rooms  |
-    | Bookings | Registration          |
-    | Occupancy Management             |
-    +----------------+-----------------+
-                     |
-    +----------------v-----------------+
-    |          MySQL Database          |
-    +----------------------------------+
+```mermaid
+flowchart LR
+    A[React Client] --> B[Express REST API]
+    B --> C[Controllers]
+    C --> D[Models and SQL]
+    D --> E[(MySQL)]
+```
 
 ### Distributed Backend Components
 
-    +----------------------------------+
-    |          React Frontend          |
-    +----------------+-----------------+
-                     |
-    +----------------v-----------------+
-    |            API Gateway           |
-    +--------+-------+--------+--------+
-             |       |        |
-             v       v        v
-          +------+ +------+ +-------+
-          | User | | Event| | Admin |
-          |Service| |Service| |Service|
-          +------+ +------+ +-------+
-             |       |        |
-             +-------+--------+
-                     |
-                     v
-              Database Layer
+```mermaid
+flowchart TD
+    A[React Client] --> B[API Gateway]
+    B --> C[User Service]
+    B --> D[Event Service]
+    B --> E[Admin Service]
+    C --> F[(Database Layer)]
+    D --> F
+    E --> F
+```
 
-These diagrams represent the component organization found in the
-repository. End-to-end service communication has not been verified.
+Both backend approaches are present in the repository. The distributed diagram represents component organization, not verified end-to-end integration.
 
-## Technology Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=react,vite,js,nodejs,express,mysql,postman,git&perline=8" alt="Technology Stack" />
-
-</div>
-
-| Layer | Technologies |
-|---|---|
-| Frontend | React, Vite, HTML, CSS, JavaScript |
-| Navigation | React Router |
-| HTTP Communication | Axios |
-| Backend | Node.js, Express.js |
-| Database | MySQL, mysql2 |
-| Authentication | JWT, bcrypt |
-| Distributed Backend | API Gateway and separate services |
-| API Testing | Postman |
-| Configuration | dotenv |
-
-## Database Design
-
-The project documentation identifies the following relational tables:
+## 🗄️ Database Engineering
 
 | Table | Responsibility |
 |---|---|
-| users | User account records |
-| rooms | Room information |
-| events | Event information |
-| registrations | Student event registrations |
-| room_schedules | Room scheduling information |
-| bookings | Room booking records |
-| occupancy_records | Room occupancy information |
+| users | Account and role information |
+| rooms | Room capacity and availability |
+| events | Event scheduling information |
+| registrations | Student participation |
+| room_schedules | Room allocation and conflict checking |
+| bookings | Booking records and history |
+| occupancy_records | Recorded room utilization |
 
-Database definitions and initial records are maintained in:
+The original project documentation describes room_schedules as the authoritative scheduling record and bookings as the booking audit trail, with coordinated transactional updates.
 
-- [Database Schema](./database/schema.sql)
-- [Seed Data](./database/seed.sql)
+[Database Schema](./database/schema.sql) · [Seed Data](./database/seed.sql)
 
-## Project Structure
+## 🔌 REST API Modules
 
-    Event-Room-Management/
-    |
-    +-- client/
-    |   +-- src/
-    |       +-- components/
-    |       +-- context/
-    |       +-- pages/
-    |       +-- services/
-    |       +-- utils/
-    |
-    +-- server/
-    |   +-- config/
-    |   +-- controllers/
-    |   +-- middleware/
-    |   +-- models/
-    |   +-- routes/
-    |   +-- utils/
-    |
-    +-- microservices/
-    |   +-- gateway/
-    |   +-- user-service/
-    |   +-- event-service/
-    |   +-- admin-service/
-    |
-    +-- database/
-    +-- postman/
-    +-- Documentation/
-    +-- README.md
-    +-- PROJECT-OVERVIEW.md
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/login | Authenticate users |
+| GET | /api/rooms/available | Check room availability |
+| GET | /api/events | Retrieve events |
+| PUT | /api/events/:id/assign-room | Assign a room |
+| POST | /api/registrations | Register for an event |
+| GET | /api/bookings | Retrieve bookings |
+| GET | /api/occupancy | Retrieve occupancy records |
+| GET | /api/health | Check backend availability |
 
-## Source Code Navigation
+These endpoints are documented for the conventional backend. Protected operations require appropriate authorization.
+
+## 📂 Source Code Navigation
 
 | Component | Explore |
 |---|---|
-| React frontend | [Client](./client/) |
-| Conventional backend | [Server](./server/) |
-| API gateway | [Gateway](./microservices/gateway/) |
-| User service | [User Service](./microservices/user-service/) |
-| Event service | [Event Service](./microservices/event-service/) |
-| Admin service | [Admin Service](./microservices/admin-service/) |
-| Database | [Database Scripts](./database/) |
-| API testing | [Postman Collection](./postman/Event-Room-Management.postman_collection.json) |
+| React Frontend | [client](./client/) |
+| Express Backend | [server](./server/) |
+| API Gateway | [gateway](./microservices/gateway/) |
+| User Service | [user-service](./microservices/user-service/) |
+| Event Service | [event-service](./microservices/event-service/) |
+| Admin Service | [admin-service](./microservices/admin-service/) |
+| Database | [database](./database/) |
+| API Testing | [Postman Collection](./postman/Event-Room-Management.postman_collection.json) |
 
-## Getting Started
+## ▶️ Getting Started
 
-### Prerequisites
+Requires Node.js, npm and MySQL 8.
 
-- Node.js and npm
-- MySQL Server
-- A locally configured database
-- Postman for optional API testing
+Review the database scripts before importing them into a dedicated local database. Configure server/.env using the [.env.example](./.env.example) template and your own credentials.
 
-### Environment Configuration
+**Backend terminal — from project root:**
 
-Review the available environment configuration template:
+```bash
+cd server
+npm ci
+npm run dev
+```
 
-[Environment Template](./.env.example)
+**Frontend terminal — from project root:**
 
-Create the required local environment configuration files using
-your own database credentials and authentication secrets.
+```bash
+cd client
+npm ci
+npm run dev
+```
 
-Private environment files must not be committed to GitHub.
+Expected frontend address: http://localhost:5173
 
-### Install Frontend Dependencies
+[Original Application Documentation](./README.md) contains additional setup and API details. Avoid its force-stop and socket-deletion troubleshooting commands.
 
-From the project directory:
+Use seeded demo accounts only in an isolated local environment. Never publish real credentials.
 
-    cd client
-    npm ci
+## 📑 Academic Documentation
 
-### Install Backend Dependencies
+[Abstract, Report, Poster and Project Reviews](./Documentation/)
 
-From the project directory:
+## 📌 Project Status
 
-    cd server
-    npm ci
-
-Refer to the original README and package.json scripts for database
-initialization, backend startup and frontend startup instructions.
-
-[Original Setup Documentation](./README.md)
-
-The distributed services have separate dependency configurations
-and require their own environment setup.
-
-## Academic Documentation
-
-- [Project Abstract](./Documentation/2520090001_Abstract.pdf)
-- [Project Documentation](./Documentation/2520090001_Documentation.pdf)
-- [Project Poster](./Documentation/2520090001_Poster.pdf)
-- [Review 0](./Documentation/2520090001_Review0.pdf)
-- [Review 1](./Documentation/2520090001_Review1.pdf)
-- [Review 2](./Documentation/2520090001_Review2.pdf)
-- [Review 3](./Documentation/2520090001_Review3.pdf)
-
-## Engineering Concepts
-
-- Relational database design
-- Frontend and backend separation
-- RESTful API organization
-- Authentication and role-based access
-- Modular application development
-- Distributed backend service organization
-- Environment-based configuration
-- Dependency management and version control
-
-## Project Status and Limitations
-
-The original application source and academic documentation
-are preserved in this portfolio.
-
-Both conventional and distributed backend components are available.
-Runtime behavior, service integration, security and scalability
-have not been independently tested.
-
-Generated dependencies, backup files and private environment
-configuration files are excluded.
-
-## Learning Resources
-
-- [React Documentation](https://react.dev/)
-- [Express.js Documentation](https://expressjs.com/)
-- [MySQL Documentation](https://dev.mysql.com/doc/)
-- [Node.js Documentation](https://nodejs.org/docs/latest/api/)
-- [Postman Documentation](https://learning.postman.com/docs/)
+- Application source and database scripts are available.
+- Conventional and distributed backend components are preserved.
+- Runtime integration, security and scalability have not been independently tested.
+- Generated dependencies and private environment files are excluded.
 
 ---
 
-[Back to DBSE-DBD](../../README.md) | [Portfolio Home](../../../README.md)
+[← Projects](../README.md) • [DBSE-DBD](../../README.md)

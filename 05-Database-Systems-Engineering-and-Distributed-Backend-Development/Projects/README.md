@@ -1,15 +1,30 @@
-# Academic Projects
+<div align="center">
 
-[Portfolio Home](../../README.md) / [Subject](../README.md)
+# Database and Backend Engineering Projects
 
----
+**Full-Stack Applications · Relational Design · Distributed Services**
 
-## Project Directory
+[Portfolio](../../README.md) • [DBSE-DBD](../README.md)
 
-| Project | Documentation | Source Files |
-|---|---|---|
-| Event Room Management | [Project Overview](./Event-Room-Management/PROJECT-OVERVIEW.md) | [Browse Files](./Event-Room-Management/) |
+</div>
 
 ---
 
-[Back to Subject](../README.md) | [Portfolio Home](../../README.md)
+## 🚀 Event and Room Occupancy Management System
+
+A campus application designed to coordinate events, room bookings, student participation and occupancy records.
+
+| Engineering Layer | Implementation |
+|---|---|
+| Frontend | React and Vite |
+| Backend | Node.js and Express |
+| Database | MySQL |
+| Authentication | JWT and bcrypt |
+| Distributed Architecture | Gateway, User, Event and Admin services |
+| API Testing | Postman collection |
+
+[Project Overview](./Event-Room-Management/PROJECT-OVERVIEW.md) · [Source Code](./Event-Room-Management/) · [Academic Documentation](./Event-Room-Management/Documentation/)
+
+---
+
+[← DBSE-DBD](../README.md)

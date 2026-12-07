@@ -1,29 +1,39 @@
-# Skill Exercises
+# Database Engineering Skill Exercises
 
-[Portfolio Home](../../README.md) / [Database Systems Engineering and Distributed Backend Development](../README.md) / [Parent Folder](../README.md)
+**Applied SQL · Database Operations · Technical Practice**
+
+[Portfolio](../../README.md) / [DBSE-DBD](../README.md)
 
 ---
 
-## Overview
+## 💻 Exercise Directory
 
-Database systems coursework covering SQL, database operations and backend development concepts.
-
-## Available Materials
-
-| Material | Type |
+| Week | Material |
 |---|---|
-| [Skill_Week_1.sql](./Skill_Week_1.sql) | SQL script |
-| [Skill_Week_2.sql](./Skill_Week_2.sql) | SQL script |
-| [Skill_Week_3.1.sql](./Skill_Week_3.1.sql) | SQL script |
-| [Skill_Week_3.2.sql](./Skill_Week_3.2.sql) | SQL script |
-| [Week 6.pdf](./Week%206.pdf) | Academic document |
-| [Week 7.pdf](./Week%207.pdf) | Academic document |
-| [Week-5.pdf](./Week-5.pdf) | Academic document |
+| 01 | [SQL Exercise](./Skill_Week_1.sql) |
+| 02 | [SQL Exercise](./Skill_Week_2.sql) |
+| 03 | [Exercise 3.1](./Skill_Week_3.1.sql) · [Exercise 3.2](./Skill_Week_3.2.sql) |
+| 05 | [Skill Record](./Week-5.pdf) |
+| 06 | [Skill Record](./Week%206.pdf) |
+| 07 | [Skill Record](./Week%207.pdf) |
 
-## Study and Execution Notes
+## 🎯 Engineering Focus
 
-Review the source files and accompanying instructions before execution. Existing outputs are preserved as academic records.
+- Translating database requirements into SQL statements.
+- Understanding structured data storage and retrieval.
+- Developing familiarity with database operations.
+- Connecting database concepts with backend application development.
+
+## Execution Guidelines
+
+Inspect each SQL script before running it in a separate local practice database. Confirm its database dialect, schema requirements and expected operations.
+
+Original scripts and academic records are preserved. Individual exercise results have not been independently reproduced.
+
+## References
+
+[MySQL Documentation](https://dev.mysql.com/doc/)
 
 ---
 
-[Back to Subject](../README.md) | [Portfolio Home](../../README.md)
+[← DBSE-DBD](../README.md) • [Practicals](../Practicals/)

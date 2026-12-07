@@ -1,50 +1,79 @@
-﻿<div align="center">
+<div align="center">
 
 # Database Systems Engineering and Distributed Backend Development
 
-![Subject](https://img.shields.io/badge/Subject-DBSE--DBD-4479A1?style=for-the-badge)
-![Trimester](https://img.shields.io/badge/Trimester-04-7C3AED?style=for-the-badge)
+**Database Engineering · REST APIs · Full-Stack Development · Microservices**
 
-[Portfolio Home](../README.md)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+
+[Portfolio](../README.md) • [Practicals](./Practicals/) • [Skill Exercises](./Skill-Exercises/) • [Projects](./Projects/)
 
 </div>
 
 ---
 
-## 📖 About This Subject
+## 📖 Overview
 
-Database design, SQL programming and backend application development through practical exercises and a full-stack event and room management project.
+An application-oriented study of database systems, backend engineering and distributed application development, connecting database operations with real-world software architecture.
 
-## 📚 Key Topics
+## 🧠 Core Technical Concepts
 
-- Relational database design
-- SQL queries and database operations
-- MongoDB coursework
-- REST API development
-- Authentication and authorization
-- Frontend-backend integration
-- Conventional and distributed backend architectures
-
-## 📂 Coursework and Projects
-
-| Section | Explore |
+| Concept | Engineering Application |
 |---|---|
-| Practicals | [View Materials](./Practicals/) |
-| Projects | [View Materials](./Projects/) |
-| Skill Exercises | [View Materials](./Skill-Exercises/) |
+| Relational Databases | Structured storage and relationships |
+| SQL | Data definition, manipulation and retrieval |
+| Database Constraints | Maintaining data integrity |
+| MongoDB | Document-oriented data storage |
+| Transactions | Coordinating related database operations |
+| REST APIs | Communication between application layers |
+| Authentication | JWT-based identity verification |
+| Authorization | Student and administrator access control |
+| Microservices | Separation of backend responsibilities |
+| API Gateway | Centralized service routing |
 
-## 📘 Learning Resources
+## 🏗️ Application Architecture
 
-- [MySQL Documentation](https://dev.mysql.com/doc/)
-- [MongoDB Documentation](https://www.mongodb.com/docs/)
-- [Express.js](https://expressjs.com/)
-- [React Documentation](https://react.dev/)
-- [Node.js Documentation](https://nodejs.org/docs/latest/api/)
+```mermaid
+flowchart LR
+    A[React Frontend] --> B[REST API]
+    B --> C[Backend Services]
+    C --> D[Business Logic]
+    D --> E[MySQL Database]
+```
 
-## 📌 Documentation Status
+## 💻 Academic Coursework
 
-SQL exercises, project source code and supporting documentation available. Runtime verification pending.
+| Section | Focus |
+|---|---|
+| [Practicals](./Practicals/) | SQL scripts, MongoDB and weekly laboratory records |
+| [Skill Exercises](./Skill-Exercises/) | Applied database programming |
+| [Projects](./Projects/) | Full-stack application and distributed backend components |
+
+## 🚀 Featured Project
+
+### Event and Room Occupancy Management System
+
+A campus management application integrating event scheduling, room availability, student registrations and occupancy tracking.
+
+- Student and administrator interfaces.
+- Seven-table relational database design.
+- Room scheduling and booking validation.
+- Conventional Express backend and separate service components.
+
+[Explore Project Architecture](./Projects/Event-Room-Management/PROJECT-OVERVIEW.md)
+
+## 🛠️ Technologies
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=mysql,mongodb,react,vite,nodejs,express,js,postman" alt="Technology Stack" />
+</div>
+
+## 📚 References
+
+[MySQL](https://dev.mysql.com/doc/) · [MongoDB](https://www.mongodb.com/docs/) · [Express](https://expressjs.com/) · [React](https://react.dev/)
 
 ---
 
-[Back to Trimester 4 Portfolio](../README.md)
+[← Trimester 4 Portfolio](../README.md)

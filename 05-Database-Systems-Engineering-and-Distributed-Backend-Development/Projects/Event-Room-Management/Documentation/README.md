@@ -1,15 +1,23 @@
-# Academic Project Documentation
+# Event and Room Occupancy Management — Documentation
 
-[Portfolio Home](../../../../README.md) / [Subject](../../../README.md) / [Projects](../../README.md) / [Project](../PROJECT-OVERVIEW.md)
+[Portfolio](../../../../README.md) / [DBSE-DBD](../../../README.md) / [Projects](../../README.md) / [Project Overview](../PROJECT-OVERVIEW.md)
 
-## Available Documents
+---
 
-- [2520090001_Abstract.pdf](./2520090001_Abstract.pdf)
-- [2520090001_Documentation.pdf](./2520090001_Documentation.pdf)
-- [2520090001_Poster.pdf](./2520090001_Poster.pdf)
-- [2520090001_Review0.pdf](./2520090001_Review0.pdf)
-- [2520090001_Review1.pdf](./2520090001_Review1.pdf)
-- [2520090001_Review2.pdf](./2520090001_Review2.pdf)
-- [2520090001_Review3.pdf](./2520090001_Review3.pdf)
+## 📑 Academic Deliverables
 
-Original academic documents are preserved for reference.
+| Document | Purpose |
+|---|---|
+| [Abstract](./2520090001_Abstract.pdf) | Project problem and proposed solution |
+| [Project Report](./2520090001_Documentation.pdf) | Detailed academic documentation |
+| [Poster](./2520090001_Poster.pdf) | Visual project presentation |
+| [Review 0](./2520090001_Review0.pdf) | Initial project review |
+| [Review 1](./2520090001_Review1.pdf) | Project review milestone |
+| [Review 2](./2520090001_Review2.pdf) | Project review milestone |
+| [Review 3](./2520090001_Review3.pdf) | Project review milestone |
+
+Original academic deliverables are preserved for reference.
+
+---
+
+[← Project Overview](../PROJECT-OVERVIEW.md)

@@ -1,33 +1,51 @@
-# Practicals
+# Database Engineering Laboratory
 
-[Portfolio Home](../../README.md) / [Database Systems Engineering and Distributed Backend Development](../README.md) / [Parent Folder](../README.md)
+**SQL Programming · Document Databases · Backend Foundations**
+
+[Portfolio](../../README.md) / [DBSE-DBD](../README.md)
 
 ---
 
-## Overview
+## 📚 Laboratory Directory
 
-Database systems coursework covering SQL, database operations and backend development concepts.
+| Week | Coursework | Material |
+|---|---|---|
+| 01 | SQL programming | [SQL Script](./Week1.sql) |
+| 02 | Relational database exercises | [SQL Script](./Week_2.sql) |
+| 03 | MongoDB BookFlow | [Laboratory Record](./Week_3_MongoDB%20BookFlow.pdf) |
+| 04 | SQL implementation | [Script](./Week_4.sql) · [Record](./Week_4.pdf) |
+| 05 | Weekly practical | [Record](./Week%205.pdf) |
+| 06 | Weekly practical | [Record](./Week%206.pdf) |
+| 07 | Weekly practical | [Record](./Week%207.pdf) |
+| 08 | Weekly practical | [Record](./Week%208.pdf) |
+| 09 | Weekly practical | [Record](./Week%209.pdf) |
+| 10 | Weekly practical | [Record](./Week%2010.pdf) |
 
-## Available Materials
+## 🧠 Database Engineering Concepts
 
-| Material | Type |
+| Concept | Purpose |
 |---|---|
-| [Week 10.pdf](./Week%2010.pdf) | Academic document |
-| [Week 5.pdf](./Week%205.pdf) | Academic document |
-| [Week 6.pdf](./Week%206.pdf) | Academic document |
-| [Week 7.pdf](./Week%207.pdf) | Academic document |
-| [Week 8.pdf](./Week%208.pdf) | Academic document |
-| [Week 9.pdf](./Week%209.pdf) | Academic document |
-| [Week1.sql](./Week1.sql) | SQL script |
-| [Week_2.sql](./Week_2.sql) | SQL script |
-| [Week_3_MongoDB BookFlow.pdf](./Week_3_MongoDB%20BookFlow.pdf) | Academic document |
-| [Week_4.pdf](./Week_4.pdf) | Academic document |
-| [Week_4.sql](./Week_4.sql) | SQL script |
+| DDL | Define database structures |
+| DML | Insert, update and delete records |
+| Queries | Retrieve and filter information |
+| Constraints | Enforce data integrity |
+| Document Storage | Represent data using flexible document structures |
 
-## Study and Execution Notes
+These concepts provide context for the database coursework; individual script operations and PDF tasks require further inspection.
 
-Review the source files and accompanying instructions before execution. Existing outputs are preserved as academic records.
+## ▶️ Working with SQL Scripts
+
+1. Open the script in a compatible database client.
+2. Review database names and statements before execution.
+3. Use a dedicated local practice database.
+4. Inspect query results and database changes.
+
+Avoid executing coursework scripts against an existing production database.
+
+## 📚 References
+
+[MySQL Documentation](https://dev.mysql.com/doc/) · [MongoDB Documentation](https://www.mongodb.com/docs/)
 
 ---
 
-[Back to Subject](../README.md) | [Portfolio Home](../../README.md)
+[← DBSE-DBD](../README.md) • [Skill Exercises](../Skill-Exercises/)
