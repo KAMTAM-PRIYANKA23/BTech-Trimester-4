@@ -1,128 +1,79 @@
-﻿<div align="center">
+<div align="center">
 
-# Linux Process Management
+# Linux Process Creation, Execution and Termination
 
-**Operating Systems | Linux Systems Programming**
+**Process Lifecycle · Linux System Calls · Parent-Child Synchronization**
 
-![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![C](https://img.shields.io/badge/C-Systems_Programming-A8B9CC?style=for-the-badge&logo=c)
+![Linux](https://img.shields.io/badge/Linux-Process_Management-FCC624?style=for-the-badge&logo=linux)
 
-[Portfolio Home](../../../README.md) •
-[OSSP](../../README.md) •
-[Projects](../README.md)
+[Portfolio](../../../README.md) • [OSSP](../../README.md) • [Projects](../README.md)
 
 </div>
 
 ---
 
-## Overview
+## 📖 Project Overview
 
-An academic project exploring Linux process management and
-the interaction between applications and the operating system
-through process-related system calls.
+An academic systems programming project exploring how Linux creates and manages processes through system calls.
 
-The original project documentation focuses on process creation,
-execution and termination.
+The intended implementation connects operating system theory with C programming in a Linux environment.
 
-## Project Objectives
+## 🏗️ Conceptual Process Lifecycle
 
-- Understand the Linux process lifecycle.
-- Explore parent-child process relationships.
-- Study process creation and execution through system calls.
-- Understand process synchronization and termination.
-- Develop familiarity with Linux systems programming.
+```mermaid
+flowchart TD
+    A[Parent Process] --> B["fork()"]
+    B --> C[Parent Continues]
+    B --> D[Child Process]
+    C --> E["waitpid()"]
+    D --> F["exec()"]
+    F --> G[Program Execution]
+    G --> H[Process Termination]
+    H --> I[Exit Status]
+    I --> E
+    E --> J[Parent Resumes]
+```
 
-## Conceptual Process Lifecycle
+This represents the intended project design, not a verified standalone implementation.
 
-    Parent Process
-          |
-        fork()
-          |
-    +-----+------+
-    |            |
-    v            v
-    Parent       Child
-    Process      Process
-    |            |
-    waitpid()    exec()
-    |            |
-    |         Execution
-    |            |
-    |          exit()
-    |            |
-    +------------+
-          |
-          v
-    Parent Continues
+## 🧠 System Calls
 
-This diagram represents the intended process-management concepts,
-not a verified implementation of the standalone project.
-
-## System Calls
-
-| System Call | Purpose |
+| Operation | Purpose |
 |---|---|
 | fork() | Create a child process |
 | exec() family | Replace the current process image |
-| waitpid() | Wait for a specified child process |
-| exit() | Terminate a process |
+| waitpid() | Wait for a specified child |
+| exit() | Terminate the process |
 | getpid() | Retrieve the current process ID |
 | getppid() | Retrieve the parent process ID |
 
-## Technology Stack
+## 🎯 Course Integration
 
-| Technology | Purpose |
+| Course Outcome | Concepts |
 |---|---|
-| C | Systems programming |
-| Linux | Operating system environment |
-| Ubuntu / WSL | Development environment |
-| GCC | C compilation |
-| Make | Build automation |
+| CO-1: OS as a Service Layer | Kernel services, shell and system calls |
+| CO-2: Processes and Process Control | Process creation, execution and synchronization |
 
-## Project Documentation
+## 📂 Academic Documentation
 
 - [Original Project README](./readme.md)
 - [Project Abstract](./OSSP_Abstract.pdf)
 
-## Related Practical Implementation
+## 💻 Related Practical Implementation
 
-The Week 12 skill exercise contains a separate C implementation
-demonstrating multiple child processes and parent-child synchronization.
+The separate Week 12 skill exercise implements four concurrent child processes using fork(), waitpid(), exit-status checks and execution timing.
 
-The available source uses fork, waitpid and execution timing.
+[Explore Week 12 Source Code](../../Skill-Exercises/Skill-Week-12/)
 
-[Explore Week 12 Implementation](../../Skill-Exercises/Skill-Week-12/)
+## 📌 Implementation Status
 
-### Running the Week 12 Exercise
+Standalone project source is not currently included. The Week 12 demonstration is a separate implementation and does not provide an automatic restart mechanism.
 
-Open the Week 12 exercise directory in a Linux or WSL terminal.
+## 📚 References
 
-    mkdir -p bin
-    make
-    make run
-
-The bin directory is created locally because compiled binaries
-are excluded from this portfolio.
-
-## Project Status
-
-The original project documentation is preserved.
-
-Standalone project source code is not currently available in
-the inspected materials. The related Week 12 implementation
-is maintained separately as a skill exercise.
-
-Execution has not been independently verified.
-
-## Learning Resources
-
-- [Linux Manual Pages](https://man7.org/linux/man-pages/)
-- [fork System Call](https://man7.org/linux/man-pages/man2/fork.2.html)
-- [waitpid System Call](https://man7.org/linux/man-pages/man2/waitpid.2.html)
-- [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)
-- [Ubuntu on WSL](https://documentation.ubuntu.com/wsl/)
+[fork](https://man7.org/linux/man-pages/man2/fork.2.html) · [waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html) · [Ubuntu WSL](https://documentation.ubuntu.com/wsl/)
 
 ---
 
-[Back to OSSP](../../README.md) | [Portfolio Home](../../../README.md)
+[← Projects](../README.md) • [OSSP](../../README.md)

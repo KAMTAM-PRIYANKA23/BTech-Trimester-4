@@ -1,35 +1,49 @@
-# Skill Exercises
+# Systems Programming Skill Exercises
 
-[Portfolio Home](../../README.md) / [Operating Systems and Systems Programming](../README.md) / [Parent Folder](../README.md)
+**Linux | C Programming | Process Management**
+
+[Portfolio](../../README.md) / [OSSP](../README.md)
 
 ---
 
 ## Overview
 
-Operating systems coursework and Linux systems programming exercises.
+Applied coursework supported by a C-based concurrent process management demonstration.
 
-## Available Materials
+## Weekly Coursework
 
-| Material | Type |
+| Week | Academic Material |
 |---|---|
-| [Skill-Week-12](./Skill-Week-12/) | Coursework folder |
-| [Week 1](./Week%201/) | Coursework folder |
-| [Week 2](./Week%202/) | Coursework folder |
-| [Week 3](./Week%203/) | Coursework folder |
-| [Week 4](./Week%204/) | Coursework folder |
-| [Week 10.pdf](./Week%2010.pdf) | Academic document |
-| [Week 11.pdf](./Week%2011.pdf) | Academic document |
-| [Week 12.pdf](./Week%2012.pdf) | Academic document |
-| [Week 5.pdf](./Week%205.pdf) | Academic document |
-| [Week 6.pdf](./Week%206.pdf) | Academic document |
-| [Week 7.pdf](./Week%207.pdf) | Academic document |
-| [Week 8.pdf](./Week%208.pdf) | Academic document |
-| [Week 9.pdf](./Week%209.pdf) | Academic document |
+| Week 1 | [Task Documents](./Week%201/) |
+| Week 2 | [Task Documents](./Week%202/) |
+| Week 3 | [Task Documents](./Week%203/) |
+| Week 4 | [Task Documents](./Week%204/) |
+| Week 5 | [Laboratory Record](./Week%205.pdf) |
+| Week 6 | [Laboratory Record](./Week%206.pdf) |
+| Week 7 | [Laboratory Record](./Week%207.pdf) |
+| Week 8 | [Laboratory Record](./Week%208.pdf) |
+| Week 9 | [Laboratory Record](./Week%209.pdf) |
+| Week 10 | [Laboratory Record](./Week%2010.pdf) |
+| Week 11 | [Laboratory Record](./Week%2011.pdf) |
+| Week 12 | [Laboratory Record](./Week%2012.pdf) |
 
-## Study and Execution Notes
+## Featured Implementation
 
-Review the source files and accompanying instructions before execution. Existing outputs are preserved as academic records.
+### [Process Pipeline and Job Management](./Skill-Week-12/)
+
+- Four concurrent child processes using fork().
+- Parent-child synchronization using waitpid().
+- Exit-status inspection and execution timing.
+- GCC compilation and Make-based build automation.
+
+[C Source](./Skill-Week-12/src/large_pipeline.c) | [Build Instructions](./Skill-Week-12/README.md)
+
+## Technical References
+
+[Linux Manual Pages](https://man7.org/linux/man-pages/) | [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/)
+
+Weekly PDFs are preserved as academic records. Individual task contents and execution results have not been independently verified.
 
 ---
 
-[Back to Subject](../README.md) | [Portfolio Home](../../README.md)
+[Back to OSSP](../README.md)
